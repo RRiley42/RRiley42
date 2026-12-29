@@ -1,7 +1,7 @@
 < Hi there 👋 >
 
 Riley | Cybersecurity & Network Engineering
-Cyber Operations • Network Engineering • Satellite Communications
+Cyber Operations • Satellite Communications
 
 My work and technical interests center on understanding how complex systems operate, identifying vulnerabilities, and developing secure, reliable solutions. I enjoy exploring technology at both the infrastructure and software levels, from network communications and systems architecture to reverse engineering and secure application development.
 
