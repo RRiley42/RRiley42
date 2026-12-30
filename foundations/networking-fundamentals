@@ -1,1 +1,95 @@
+Project 1: Network Protocol Analysis
+ 07/08/2024
+Robin Riley
+COP 620 9040 Cyber Security Defense  
+
+
+	1.	What is the difference between TCP and UDP? Why would you use one over the other
+Transmission Control Protocol and User Datagram Protocol are both essential in the Transport Layer of the OSI model, but they differ in their approach to data transmission. TCP is Connection-oriented and guarantees in-order delivery, making it ideal for reliable data transfer like file downloads and web browsing. UDP is Connectionless. This process is faster but less reliable, making it suitable for real-time applications like streaming and gaming, where slight delays or missing data can be less tolerated.
+	2.	What are some advantages of IPv6 over IPv4? Why do you think it is taking so long for IPv6 to be adopted?
+IPv4 and IPv6 are two different versions of the Internet Protocol that are ways to identify devices on a network. Some differences include the address length: IPv4 addresses are 32 bits long, and IPv6 addresses are 128. Address scalability and configuration are most efficient when using IPv6. IPV6 provides almost unlimited addresses, while IPv4 delivers around 4 billion, which sounds like a lot, but that number is nearly exhausted now. IPv4 provides an option security extension, while IPV6 seamlessly offers built-in security features. In the end, IPv6 provides the integration needed to address the limited features of IPv4, specifically the address space. As the internet continues to grow and more devices come online, IPv6 adoption is becoming necessary.
+
+	3.	Research the QUIC Protocol. What network layer does QUIC operate at? What use cases does QUIC seek to resolve?
+Quick UDP Internet Connection, or QUIC, is a modern transport protocol designed by Google to improve web performance about web congestion. Combined with UDP, QUIC enables improvements throughout multiplexing by allowing multiple streams of data to be received and sent, reducing the number of connections needed, improving security with an enhanced encryption method based on TLS 1.3, and congestion control without relying on the system's TCP stack.
+
+	4.	What is the difference between an open port and a filtered port? List five common ports that may be open on a corporate network. Why is this important to know from cybersecurity aspect?
+	An open port refers to a network port on a system, such as a server or a computer, that actively accepts incoming connections and is ready to respond to requests. This specific port is a security risk because anyone can access it if it is not adequately regulated. On the other hand, a filtered port does not respond to every request. The word filter implies that there is an extra means of security that would deny packets due to a specific configuration. Five ports that could be potentially open on a network include port 80, used for unencrypted web traffic; port 22, used for admin access and secure remote traffic. Port 443 could also be at risk, typically utilized for encrypted web traffic. Port 25 SMTP, used for webmail traffic, could be at risk. And lastly, the port utilized for remote access to computers is port 3389. 
+	From a risk management perspective, understanding the status of ports on a corporate network is vital for maintaining and preventing unauthorized access while mitigating potential risks associated with exposed services.
+
+	5.	How is encapsulation used in network communications?
+Encapsulation ensures data travels across different network segments in network communication. Each OSI model layer adds its own addressing and control information. It then packages the data it receives from the layer above the encapsulation layer, ensuring the format is correct for including information for error checking and routing. The encapsulation process continues until the data reaches the physical layer for transmission. On the receiving end, decapsulation removes the added information, delivering the core data to the application layer of the receiving device.
+
+
+	6.	Both Ethernet and IP are involved with delivering data. Compare and contrast these protocols; be sure to discuss what OSI layers they operate and describe specific cases for selecting one over the other.
+Ethernet and IP are essential protocols in computer networking. Although they operate at different levels of the OSI model, they are fundamental in data delivery. Ethernet can be described as the local use for direct communication within LANs operating at layer two, also known as the data link utilizing a Mac address, in contrast to IP, which is essential for data routed throughout different networks operating at layer three in the OSI model. When selecting IP or ethernet, the contingencies vary depending on the required communication scenario, including whether it is a single LAN or multiple networks.
+
+	7.	If you wanted to sniff internet-bound network traffic for multiple subnets on a corporate network, where could you set up a sniffer?
+	Before attempting to use a sniffing tool on any network, it's crucial to understand the security implications and, more importantly, to obtain proper authorization. Some of these techniques include but aren't limited to a few listed.
+	To begin with, routers and firewalls generally have monitoring ports that can be configured to capture and pass traffic as it passes through a network and collects with sniffing tools.
+	Additionally, utilizing subnets, which are geographically distributed and connected via WAN links. These data sets allow traffic sniffers to be deployed at multiple locations and aggregate the captured information in a central location.
+	Subsequently, another approach is to utilize switched port analyzers, also known as mirror ports. The sniffer tool uses these to duplicate data from ports, allowing traffic from subnets to be captured without causing interference.
+	Lastly, a network TAP is an effective way to accomplish this task. A TAP refers to hardware that accesses and monitors traffic and distributes the information to the sniffer device without disrupting the network. 
+	In the end, With sufficient knowledge of the open ports and network specifics, many tactics can be utilized to capture traffic on a network with multiple subnets.
+
+Part 2
+	1.	Identify all ports and protocols used for each network service present on this diagram. Present these results as a table.
+
+Port
+Protocol
+SSL 443 TCP
+L2TP VPN 1701 UDP
+FTP 20, 21 TCP
+Email server with web interface 25 SMTP
+Web Application 180, 443 HTTP/HTTPS
+Web Application 2 80, 443 HTTP/HTTPS
+Jabber Server 5222 XMPP
+RDP Server 3389 TCP
+GPS NTP Server 123 UDP
+Web app 2 my SQL 3306 TCP
+Skype for Business SIP server 5061 TCP
+Active directory 1723  PPTP
+Microsoft SQL Server 1433  TCP
+Windows file server 135-139 TCP, UDP
+Internal GitHub cluster 9418 SSH
+PeopleSoft HR system 1521 TCP 
+Linux SSH, NFS 22, 2049 TCP, UDP
+Syslog server 514 UDP
+Testing and development web server 80,8080 TCP
+
+
+	2.	Where could we access traffic for analysis for the RDP server if we suspect a breach of this device? 
+  Assume switches support spanning
+  
+The first step in analyzing traffic on a possibly breached RDP server is configuring port mirroring and 
+specifying the RDP as the source port. Once configured, the switch will push the data from the mirrored port
+onto the sourced port to aggregate data on the monitor ports. Lastly, utilizing a tool such as Wireshark or 
+tcpdump to analyze the data from the RDP server will help find suspected anomalies within the server.
+	
+  3.	Assuming some users will require access to multiple servers and desktops in the network, describe best 
+  practices associated with username and password selection. What are the dangers of using the same username 
+  and password to access the FTP server and to log into your Windows domain account
+  
+Using the same username and password across multiple systems can introduce potential security risks. Some 
+of these risks include an exposure of personal data that can be used throughout the network to escalate 
+privileges while also increasing the probability of the attacker being able to move laterally within the 
+system. To mitigate this risk some of the best practices when dealing with password selection include utilizing unique 
+credentials for each system or service that are complex and difficult to brute force. Two factor 
+authentication provides a extra layer of protection such as a some sort of knowledge, inheritance, location
+or a possession. Education and awareness on the importance of maintaining safe passwords throughout systems
+is ideal for any person seeking to keep a system or service safe. 
+To conclude, it may be convenient for users to use the same username and password across multiple systems, 
+but the potential for security breaches increases. To mitigate this risk, adopting practices such as 
+using unique credentials for each system, ensuring strong password policies, and educating users on proper 
+password management are steps to help reduce these risks and enhance overall security architecture in network environments
+	
+  4.	The email server does not support TLS for PoP3 due to a lack of knowledge by the admin. What risks 
+  are opened by this misconfiguration?
+  
+Without TLS, all communications between the email client and the server are processed without encryption in 
+plaintext over the network. This process means that the data is at risk of being intercepted by individuals 
+who have access to network traffic through packet sniffing. By mitigating vulnerabilities and enabling TLS 
+for POP3, organizations can enhance the security and integrity of email communications and server users.
+
+
+
 
